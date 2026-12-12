@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="az">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Monster Gym Fitness — Əhmədli, Bakı</title>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#09090b;--card:#141418;--line:#2a2a31;--red:#e3232c;--hot:#ff4a3d;--txt:#f4f1ee;--mut:#a19da0}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{background:var(--bg);color:var(--txt);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:hidden;padding-bottom:76px}
+h1,h2,h3,.disp{font-family:Oswald,Impact,"Arial Narrow",sans-serif;text-transform:uppercase;line-height:1.08}
+a{color:inherit;text-decoration:none}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+.wrap{max-width:1060px;margin:auto;padding:0 16px}
+header{position:sticky;top:0;z-index:20;background:rgba(9,9,11,.85);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:62px;gap:10px}
+.logo{font-size:21px;font-weight:700;letter-spacing:1px;white-space:nowrap}.logo b{color:var(--red)}
+nav{display:none;gap:22px;font-weight:600;font-size:14px}
+@media(min-width:880px){nav{display:flex}}
+.lang{display:flex;border:1px solid var(--line);border-radius:99px;padding:3px}
+.lang button{background:none;border:0;border-radius:99px;padding:5px 10px;font-size:12px;font-weight:800;color:var(--mut)}
+.lang button.on{background:var(--red);color:#fff}
+.hero{position:relative;min-height:86vh;display:flex;align-items:center;overflow:hidden;
+background:radial-gradient(circle at 80% 20%,rgba(227,35,44,.45),transparent 45%),radial-gradient(circle at 0 100%,rgba(227,35,44,.25),transparent 45%)}
+.hero:before{content:"MONSTER";position:absolute;bottom:-3vw;left:0;font:700 26vw/1 Oswald,Impact,sans-serif;color:transparent;-webkit-text-stroke:1px rgba(255,255,255,.09);pointer-events:none}
+.hero .wrap{position:relative;width:100%;padding-top:40px;padding-bottom:90px}
+h1{font-size:clamp(46px,12vw,116px)}
+h1 span{display:block;color:var(--red);text-shadow:0 0 40px rgba(227,35,44,.6)}
+.sub{color:var(--mut);max-width:480px;margin:18px 0 26px;font-size:17px}
+.status{display:inline-flex;align-items:center;gap:9px;border:1px solid var(--line);background:var(--card);border-radius:99px;padding:7px 14px;font-size:13px;font-weight:600;margin-bottom:20px}
+.dot{width:9px;height:9px;border-radius:50%;background:#777;flex:none}
+.open .dot{background:#3ddc84;box-shadow:0 0 0 0 #3ddc8488;animation:p 1.6s infinite}.closed .dot{background:var(--red)}
+@keyframes p{to{box-shadow:0 0 0 10px transparent}}
+.row{display:flex;flex-wrap:wrap;gap:10px}
+.btn{display:inline-block;background:var(--red);border:1px solid var(--red);color:#fff;padding:13px 22px;border-radius:10px;font-weight:800;text-align:center;transition:.2s}
+.btn:hover{background:var(--hot);transform:translateY(-2px);box-shadow:0 10px 30px rgba(227,35,44,.4)}
+.btn.ghost{background:transparent;border-color:#555}
+.tape{background:var(--red);transform:rotate(-2deg) scale(1.03);overflow:hidden;white-space:nowrap;padding:10px 0;position:relative;z-index:2}
+.tape div{display:inline-block;animation:m 22s linear infinite;font:700 20px Oswald,Impact,sans-serif;letter-spacing:2px;text-transform:uppercase}
+@keyframes m{to{transform:translateX(-50%)}}
+main{overflow-x:clip}
+section{padding:72px 0}
+h2{font-size:clamp(32px,7vw,54px);margin-bottom:8px}
+.lead{color:var(--mut);margin-bottom:28px}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px;transition:border-color .2s,transform .2s}
+.plan:hover{transform:translateY(-6px);border-color:var(--red)}
+.plan h3{font-size:25px;color:var(--hot)}
+.price{font:700 46px Oswald,Impact,sans-serif;margin:12px 0 2px}.price small{font-size:18px;color:var(--mut)}
+.plan p{color:var(--mut);font-size:14px;margin-bottom:6px}
+.banner{margin-top:14px;border:1px dashed var(--red);background:rgba(227,35,44,.1);border-radius:16px;padding:16px;text-align:center;font-weight:800}
+.q{font-weight:800;margin:16px 0 8px;font-size:14px}.q:first-child{margin-top:0}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{background:transparent;border:1px solid var(--line);border-radius:99px;padding:8px 15px;font-size:14px}
+.chip.on{background:var(--red);border-color:var(--red);color:#fff}
+.chip:disabled{opacity:.35;cursor:default}
+.two{display:grid;gap:16px}@media(min-width:760px){.two{grid-template-columns:1fr 1fr}}
+.result{background:linear-gradient(150deg,#3a090d,var(--card) 65%);border-color:var(--red);display:flex;flex-direction:column;justify-content:center;text-align:center;gap:6px}
+.result h3{font-size:30px}
+svg{display:block;width:100%;height:auto}
+.m{fill:#33333c;stroke:#09090b;stroke-width:2;cursor:pointer;transition:fill .2s}
+.m:hover{fill:#6b2a30}.m.on{fill:var(--red);filter:drop-shadow(0 0 8px var(--red))}
+.ex{list-style:none}.ex li{display:flex;justify-content:space-between;gap:12px;padding:13px 0;border-bottom:1px solid var(--line)}.ex span{color:var(--hot);font-weight:800;white-space:nowrap}
+.note{font-size:13px;color:var(--mut);margin-top:12px}
+input[type=range]{width:100%;accent-color:var(--red);height:34px}
+.kg{font:700 64px Oswald,Impact,sans-serif;text-align:center}
+.bar{display:flex;align-items:center;justify-content:center;height:150px;gap:2px}
+.shaft{height:10px;background:#8d8d96;width:60px;flex:none}
+.pl{width:13px;border-radius:4px;flex:none;animation:in .3s}
+@keyframes in{from{transform:scaleY(.3);opacity:0}}
+label{display:block;font-size:13px;font-weight:600;margin-bottom:12px}
+input[type=text],select{width:100%;margin-top:5px;background:#0d0d10;border:1px solid var(--line);border-radius:10px;padding:12px}
+.info{font-size:15px}.info p{padding:12px 0;border-bottom:1px solid var(--line)}.info b{display:block;color:var(--hot);font-size:12px;text-transform:uppercase}
+footer{border-top:1px solid var(--line);padding:26px 0;color:var(--mut);font-size:13px;text-align:center}
+.dock{position:fixed;left:0;right:0;bottom:0;z-index:30;display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:rgba(9,9,11,.92);border-top:1px solid var(--line)}
+@media(min-width:760px){.dock{left:auto;right:20px;bottom:20px;border:1px solid var(--line);border-radius:14px}body{padding-bottom:0}}
+.rv{opacity:0;transform:translateY(30px);transition:.6s}.rv.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<a href="#top" class="logo disp">Monster <b>Gym</b></a>
+<nav><a href="#plans" data-t="nPlans"></a><a href="#finder" data-t="nFind"></a><a href="#muscles" data-t="nMus"></a><a href="#plates" data-t="nBar"></a><a href="#contact" data-t="nCon"></a></nav>
+<div class="lang"><button data-l="az">AZ</button><button data-l="ru">RU</button><button data-l="en">EN</button></div>
+</div></header>
+
+<main id="top">
+<div class="hero"><div class="wrap">
+<div class="status" id="status"><i class="dot"></i><span id="stxt"></span></div>
+<h1><b data-t="h1"></b><span data-t="h2"></span></h1>
+<p class="sub" data-t="sub"></p>
+<div class="row"><a class="btn" href="#finder" data-t="cta"></a><a class="btn ghost" href="#plans" data-t="cta2"></a></div>
+</div></div>
+<div class="tape" aria-hidden="true"><div id="tape"></div></div>
+
+<section id="plans"><div class="wrap rv">
+<h2 data-t="plT"></h2><p class="lead" data-t="plS"></p>
+<div class="grid" id="cards"></div>
+<div class="banner" data-t="stud"></div>
+</div></section>
+
+<section id="finder"><div class="wrap rv">
+<h2 data-t="fT"></h2><p class="lead" data-t="fS"></p>
+<div class="two"><div class="card" id="quiz"></div><div class="card result" id="res" aria-live="polite"></div></div>
+</div></section>
+
+<section id="muscles"><div class="wrap rv">
+<h2 data-t="mT"></h2><p class="lead" data-t="mS"></p>
+<div class="two">
+<div class="card"><svg viewBox="0 0 220 330" style="max-height:390px" aria-label="body">
+<circle cx="110" cy="30" r="22" fill="#33333c"/>
+<g class="m" data-m="shoulders"><ellipse cx="67" cy="75" rx="19" ry="17"/><ellipse cx="153" cy="75" rx="19" ry="17"/></g>
+<g class="m" data-m="chest"><path d="M84 64h25v45q-30 5-33-20z"/><path d="M136 64h-25v45q30 5 33-20z"/></g>
+<g class="m" data-m="arms"><path d="M50 88l24 5-10 50-22-5zM40 143l21 5-15 47-15-5zM170 88l-24 5 10 50 22-5zM180 143l-21 5 15 47 15-5z"/></g>
+<g class="m" data-m="core"><path d="M82 112h56l-8 60H90z"/></g>
+<g class="m" data-m="legs"><path d="M89 176h20l-4 82H78zM131 176h-20l4 82h27zM79 262h25l-6 60H84zM141 262h-25l6 60h14z"/></g>
+</svg></div>
+<div class="card"><h3 id="mName" style="font-size:30px;margin-bottom:8px"></h3><ul class="ex" id="ex"></ul><p class="note" data-t="mN"></p></div>
+</div></div></section>
+
+<section id="plates"><div class="wrap rv">
+<h2 data-t="bT"></h2><p class="lead" data-t="bS"></p>
+<div class="card">
+<div class="kg"><span id="kg"></span> <span data-t="kgU"></span></div>
+<div class="bar" id="bar"></div>
+<input type="range" id="rng" min="20" max="200" step="2.5" value="60" aria-label="kg">
+<p class="note" id="side" style="text-align:center"></p>
+</div></div></section>
+
+<section id="contact"><div class="wrap rv">
+<h2 data-t="cT"></h2><p class="lead" data-t="cS"></p>
+<div class="two">
+<form class="card" id="form">
+<label><span data-t="fName"></span><input type="text" id="nm" required></label>
+<label><span data-t="fPack"></span><select id="sel"></select></label>
+<button class="btn" style="width:100%" data-t="send"></button>
+<p class="note" data-t="waN"></p>
+</form>
+<div class="card info">
+<p><b data-t="iH"></b><span data-t="iHv"></span></p>
+<p><b data-t="iA"></b><span data-t="iAv"></span></p>
+<p><b data-t="iP"></b><a href="tel:+994555533305">+994 55 553 33 05</a><br><a href="tel:+994502400191">+994 50 240 01 91</a></p>
+<div class="row" style="margin-top:16px">
+<a class="btn" target="_blank" rel="noopener" href="https://maps.app.goo.gl/xbTkj68pLcAxbf5A9" data-t="map"></a>
+<a class="btn ghost" target="_blank" rel="noopener" href="https://instagram.com/monster_gym_fitness">Instagram</a>
+</div></div></div></div></section>
+</main>
+<footer><div class="wrap">Monster Gym Fitness · <span data-t="demo"></span></div></footer>
+<div class="dock"><a class="btn ghost" href="tel:+994555533305" data-t="call"></a><a class="btn" id="wa" target="_blank" rel="noopener">WhatsApp</a></div>
+
+<script>
+const T={
+az:{nPlans:"Qiymətlər",nFind:"Paket seç",nMus:"Əzələlər",nBar:"Ştanq",nCon:"Əlaqə",h1:"İçindəki",h2:"monstru oyat",sub:"Əhmədlidə fitnes zalı. Həftəiçi 23:00-dək açıqdır.",cta:"Paketimi tap",cta2:"Qiymətlər",tape:["Güc","Dözüm","İntizam","Nəticə"],
+plT:"Paketlər",plS:"Aylıq abunə. Özünə uyğun olanı seç.",stud:"🎓 Tələbələrə hər aylıq paketdə 10 AZN endirim",std:"Standart",mor:"Səhər",teen:"12–16 yaş",v:"giriş / ay",any:"Zalın iş saatlarında",w:"xanımlar",m:"bəylər",per:"bir giriş",choose:"Seç",
+fT:"Paketini tap",fS:"Bir neçə toxunuş, cavab hazırdır.",qAge:"Yaşın",a1:"12–16",a2:"17+",qG:"Cins",qTime:"Nə vaxt məşq edirsən?",t1:"Gündüz (09:00–17:00)",t2:"Axşam",qSt:"Tələbəsən?",yes:"Bəli",no:"Xeyr",your:"Sənin paketin",
+mT:"Əzələ xəritəsi",mS:"Əzələyə toxun və hərəkətləri gör.",mN:"Ümumi nümunədir. Yeni başlayırsansa, texnikanı məşqçi ilə öyrən.",set:"dəst",
+bT:"Ştanqı yığ",bS:"Çəkini seç, hər tərəfə hansı diskləri taxacağını gör. Qrif 20 kq.",kgU:"kq",side:"Hər tərəfə",empty:"yalnız qrif",
+cT:"Bizə qoşul",cS:"Adını yaz, hazır mesaj WhatsApp-da açılacaq.",fName:"Adın",fPack:"Paket",send:"WhatsApp-da göndər",waN:"Mesajı göndərmək üçün WhatsApp-da təsdiq et.",iH:"İş saatları",iHv:"Həftəiçi 09:00–23:00 · Bazar 11:00–21:00",iA:"Ünvan",iAv:"Bakı, Xətai, Əhmədli qəsəbəsi, Neapol 7A",iP:"Telefon",map:"Xəritədə aç",call:"Zəng et",demo:"Konsept sayt. Qiymətləri zaldan dəqiqləşdirin.",
+open:"İndi açıqdır · {t}-dək",closed:"İndi bağlıdır",sat:"Şənbə saatlarını zəngləə dəqiqləşdirin",hi:"Salam!",msg:"Mənim adım {n}. «{p}» paketi ilə maraqlanıram."},
+ru:{nPlans:"Цены",nFind:"Подбор",nMus:"Мышцы",nBar:"Штанга",nCon:"Контакты",h1:"Разбуди",h2:"в себе монстра",sub:"Фитнес-зал в Ахмедлы. По будням открыт до 23:00.",cta:"Подобрать пакет",cta2:"Цены",tape:["Сила","Выносливость","Дисциплина","Результат"],
+plT:"Пакеты",plS:"Месячный абонемент. Выберите свой.",stud:"🎓 Студентам скидка 10 AZN на каждый месячный пакет",std:"Стандарт",mor:"Утренний",teen:"12–16 лет",v:"посещений в месяц",any:"В часы работы зала",w:"женщины",m:"мужчины",per:"за визит",choose:"Выбрать",
+fT:"Найди свой пакет",fS:"Пара касаний, и ответ готов.",qAge:"Возраст",a1:"12–16",a2:"17+",qG:"Пол",qTime:"Когда тренируетесь?",t1:"Днём (09:00–17:00)",t2:"Вечером",qSt:"Вы студент?",yes:"Да",no:"Нет",your:"Ваш пакет",
+mT:"Карта мышц",mS:"Нажмите на мышцу и посмотрите упражнения.",mN:"Это общий пример. Новичкам технику лучше отработать с тренером.",set:"подх.",
+bT:"Собери штангу",bS:"Выберите вес и увидите, какие блины повесить с каждой стороны. Гриф 20 кг.",kgU:"кг",side:"С каждой стороны",empty:"только гриф",
+cT:"Присоединяйся",cS:"Напишите имя, и в WhatsApp откроется готовое сообщение.",fName:"Ваше имя",fPack:"Пакет",send:"Отправить в WhatsApp",waN:"Отправку нужно подтвердить в WhatsApp.",iH:"Часы работы",iHv:"Будни 09:00–23:00 · Воскресенье 11:00–21:00",iA:"Адрес",iAv:"Баку, Хатаи, пос. Ахмедлы, Неаполь 7A",iP:"Телефон",map:"Открыть карту",call:"Позвонить",demo:"Концепт сайта. Цены уточняйте в зале.",
+open:"Сейчас открыто · до {t}",closed:"Сейчас закрыто",sat:"Часы в субботу уточняйте по телефону",hi:"Здравствуйте!",msg:"Меня зовут {n}. Интересует пакет «{p}»."},
+en:{nPlans:"Prices",nFind:"Plan finder",nMus:"Muscles",nBar:"Barbell",nCon:"Contact",h1:"Unleash",h2:"your monster",sub:"A fitness gym in Ahmadli, Baku. Open until 23:00 on weekdays.",cta:"Find my plan",cta2:"Prices",tape:["Strength","Endurance","Discipline","Results"],
+plT:"Memberships",plS:"Monthly plans. Pick yours.",stud:"🎓 Students get 10 AZN off every monthly plan",std:"Standard",mor:"Daytime",teen:"Ages 12–16",v:"visits / month",any:"During gym opening hours",w:"women",m:"men",per:"per visit",choose:"Choose",
+fT:"Find your plan",fS:"A few taps and you have your answer.",qAge:"Age",a1:"12–16",a2:"17+",qG:"Gender",qTime:"When do you train?",t1:"Daytime (09:00–17:00)",t2:"Evening",qSt:"Are you a student?",yes:"Yes",no:"No",your:"Your plan",
+mT:"Muscle map",mS:"Tap a muscle to see exercises.",mN:"A general example. Beginners should learn technique with a coach.",set:"sets",
+bT:"Load the bar",bS:"Pick a weight and see which plates go on each side. The bar is 20 kg.",kgU:"kg",side:"Each side",empty:"bar only",
+cT:"Join us",cS:"Enter your name and a ready message opens in WhatsApp.",fName:"Your name",fPack:"Plan",send:"Send via WhatsApp",waN:"You confirm sending inside WhatsApp.",iH:"Opening hours",iHv:"Weekdays 09:00–23:00 · Sunday 11:00–21:00",iA:"Address",iAv:"Neapol 7A, Ahmadli, Khatai, Baku",iP:"Phone",map:"Open map",call:"Call",demo:"Concept website. Please confirm prices with the gym.",
+open:"Open now · until {t}",closed:"Closed now",sat:"Call to confirm Saturday hours",hi:"Hello!",msg:"My name is {n}. I'm interested in the “{p}” plan."}};
+T.az.sat="Şənbə saatlarını zənglə dəqiqləşdirin";
+const M={
+shoulders:{n:["Çiyinlər","Плечи","Shoulders"],e:[["Ştanq presi (ayaq üstə)","Армейский жим","Overhead press","4×8"],["Yanlara qaldırma","Махи в стороны","Lateral raise","3×15"],["Face pull","Тяга к лицу","Face pull","3×15"]]},
+chest:{n:["Sinə","Грудь","Chest"],e:[["Ştanqla pres","Жим лёжа","Bench press","4×8"],["Maili hantel presi","Жим гантелей под углом","Incline dumbbell press","3×10"],["Krossover","Сведение в кроссовере","Cable fly","3×12"]]},
+arms:{n:["Qollar","Руки","Arms"],e:[["Ştanqla bükmə","Подъём на бицепс","Barbell curl","3×10"],["Triseps blokda","Разгибания на блоке","Triceps pushdown","3×12"],["Çəkic bükməsi","Молотки","Hammer curl","3×12"]]},
+core:{n:["Qarın","Пресс","Core"],e:[["Plank","Планка","Plank","3×40s"],["Asılıb ayaq qaldırma","Подъём ног в висе","Hanging leg raise","3×10"],["Blokda bükülmə","Скручивания на блоке","Cable crunch","3×15"]]},
+legs:{n:["Ayaqlar","Ноги","Legs"],e:[["Oturub-durma","Приседания","Squat","4×8"],["Ayaq presi","Жим ногами","Leg press","3×12"],["Rumın çəkişi","Румынская тяга","Romanian deadlift","3×10"]]}};
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+let L="az",mus="chest",a={age:2,g:"m",time:1,st:0};
+try{const s=localStorage.getItem("lang");if(T[s])L=s}catch(e){}
+const t=k=>T[L][k];
+const plans=()=>[
+{id:"std",price:"50",v:12,info:t("any")},
+{id:"mor",price:"35–45",v:15,info:"09:00–17:00 · "+t("w")+" 35 / "+t("m")+" 45 AZN"},
+{id:"teen",price:"35",v:12,info:"09:00–18:00"}];
+function cards(){$("#cards").innerHTML=plans().map(p=>`<article class="card plan"><h3>${t(p.id)}</h3><div class="price">${p.price} <small>AZN</small></div><p>${p.v} ${t("v")}</p><p>${p.info}</p><a class="btn ghost" style="width:100%;margin-top:12px" href="#contact" data-p="${p.id}">${t("choose")}</a></article>`).join("");
+$$("[data-p]").forEach(b=>b.onclick=()=>$("#sel").value=b.dataset.p)}
+function quiz(){const teen=a.age==1;
+const q=(label,key,opts,off)=>`<div class="q">${label}</div><div class="chips">${opts.map(([v,x])=>`<button type="button" class="chip ${a[key]==v&&!off?"on":""}" data-k="${key}" data-v="${v}" ${off?"disabled":""}>${x}</button>`).join("")}</div>`;
+$("#quiz").innerHTML=q(t("qAge"),"age",[[1,t("a1")],[2,t("a2")]])+q(t("qG"),"g",[["w",t("w")],["m",t("m")]],teen)+q(t("qTime"),"time",[[1,t("t1")],[2,t("t2")]],teen)+q(t("qSt"),"st",[[1,t("yes")],[0,t("no")]],teen);
+$$("#quiz .chip").forEach(b=>b.onclick=()=>{const v=b.dataset.v;a[b.dataset.k]=isNaN(v)?v:+v;quiz()});
+let id,price,v;
+if(teen){id="teen";price=35;v=12}else{if(a.time==1){id="mor";price=a.g=="w"?35:45;v=15}else{id="std";price=50;v=12}if(a.st)price-=10}
+$("#res").innerHTML=`<p class="note">${t("your")}</p><h3>${t(id)}</h3><div class="price">${price} <small>AZN</small></div><p>${v} ${t("v")}</p><p class="note">≈ ${(price/v).toFixed(2)} AZN ${t("per")}</p><a class="btn" href="#contact" id="take">${t("choose")}</a>`;
+$("#take").onclick=()=>$("#sel").value=id}
+function muscle(){const i={az:0,ru:1,en:2}[L];
+$$(".m").forEach(g=>g.classList.toggle("on",g.dataset.m==mus));
+$("#mName").textContent=M[mus].n[i];
+$("#ex").innerHTML=M[mus].e.map(e=>`<li>${e[i]}<span>${e[3].replace("s",L=="ru"?" сек":L=="az"?" san":" s")}</span></li>`).join("")}
+function bar(){const w=+$("#rng").value;let r=(w-20)/2;const list=[];
+const P=[[25,120,"#e3232c"],[20,110,"#2463d6"],[15,96,"#e8b820"],[10,80,"#2e9e55"],[5,62,"#eee"],[2.5,48,"#777"],[1.25,38,"#bbb"]];
+P.forEach(p=>{while(r>=p[0]-.001){list.push(p);r-=p[0]}});
+const h=p=>`<i class="pl" style="height:${p[1]}px;background:${p[2]}" title="${p[0]}"></i>`;
+$("#bar").innerHTML=[...list].reverse().map(h).join("")+'<i class="shaft"></i>'+list.map(h).join("");
+$("#kg").textContent=w;
+$("#side").textContent=t("side")+": "+(list.length?list.map(p=>p[0]).join(" + ")+" "+t("kgU"):t("empty"))}
+function status(){const p=Object.fromEntries(new Intl.DateTimeFormat("en-GB",{timeZone:"Asia/Baku",weekday:"short",hour:"2-digit",minute:"2-digit",hourCycle:"h23"}).formatToParts(new Date()).map(x=>[x.type,x.value]));
+const el=$("#status"),n=+p.hour*60+ +p.minute;
+if(p.weekday=="Sat"){el.className="status";$("#stxt").textContent=t("sat");return}
+const[o,c]=p.weekday=="Sun"?[660,1260]:[540,1380],on=n>=o&&n<c;
+el.className="status "+(on?"open":"closed");$("#stxt").textContent=on?t("open").replace("{t}",c/60+":00"):t("closed")}
+const waUrl=m=>"https://wa.me/994502400191?text="+encodeURIComponent(m);
+function render(){document.documentElement.lang=L;
+$$("[data-t]").forEach(e=>e.textContent=t(e.dataset.t));
+$$(".lang button").forEach(b=>b.classList.toggle("on",b.dataset.l==L));
+const s=t("tape").join(" ✦ ")+" ✦ ";$("#tape").textContent=s.repeat(10);
+const cur=$("#sel").value;$("#sel").innerHTML=plans().map(p=>`<option value="${p.id}">${t(p.id)} — ${p.price} AZN</option>`).join("");if(cur)$("#sel").value=cur;
+$("#wa").href=waUrl(t("hi"));cards();quiz();muscle();bar();status()}
+$$(".lang button").forEach(b=>b.onclick=()=>{L=b.dataset.l;try{localStorage.setItem("lang",L)}catch(e){}render()});
+$$(".m").forEach(g=>g.onclick=()=>{mus=g.dataset.m;muscle()});
+$("#rng").oninput=bar;
+$("#form").onsubmit=e=>{e.preventDefault();const m=t("hi")+" "+t("msg").replace("{n}",$("#nm").value.trim()).replace("{p}",t($("#sel").value));window.open(waUrl(m),"_blank")};
+render();setInterval(status,30000);
+if("IntersectionObserver"in window){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{threshold:.05});$$(".rv").forEach(e=>io.observe(e))}else $$(".rv").forEach(e=>e.classList.add("in"));
+</script>
+</body>
+</html>
